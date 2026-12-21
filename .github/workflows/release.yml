@@ -15,8 +15,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          for part in parts/*.aa; do
-            cat "${part%.aa}".* > "$(basename "${part%.aa}")"
-          done
-          sha256sum -c SHA256SUMS
-          gh release create v0.1.19 *.zip *.apk SHA256SUMS --target gh-pages --title 'Crawfish Studio 0.1.19' --notes 'Standalone builds for macOS (Apple Silicon and Intel High Sierra), Android ARM64 and experimental Windows x64. Extract ZIP archives in full. Windows is unsigned and has not been tested on a Windows device. Mac builds are not notarized.'
+          cat update/win.* > Crawfish-Studio-Windows-x64.zip
+          grep Windows SHA256SUMS | sha256sum -c -
+          gh release upload v0.1.19 Crawfish-Studio-Windows-x64.zip SHA256SUMS --clobber
