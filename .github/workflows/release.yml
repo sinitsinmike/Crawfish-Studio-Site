@@ -1,0 +1,22 @@
+name: Publish verified 0.1.19 downloads
+on:
+  push:
+    branches: [codex/publish-019]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for part in parts/*.aa; do
+            cat "${part%.aa}".* > "$(basename "${part%.aa}")"
+          done
+          sha256sum -c SHA256SUMS
+          gh release create v0.1.19 *.zip *.apk SHA256SUMS --target gh-pages --title 'Crawfish Studio 0.1.19' --notes 'Standalone builds for macOS (Apple Silicon and Intel High Sierra), Android ARM64 and experimental Windows x64. Extract ZIP archives in full. Windows is unsigned and has not been tested on a Windows device. Mac builds are not notarized.'
