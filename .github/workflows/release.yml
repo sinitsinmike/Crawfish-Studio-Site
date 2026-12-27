@@ -1,0 +1,20 @@
+name: Publish Crawfish Studio 0.1.20
+on:
+  push:
+    branches: [codex/publish-020]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          while read -r hash file; do cat "parts/$file".* > "$file"; done < SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create v0.1.20 *.zip *.apk SHA256SUMS --target gh-pages --title 'Crawfish Studio 0.1.20' --notes 'Mac Apple Silicon B122 (ad hoc signed, not notarized) and Android ARM64 B124 (test APK). Drum Pads with microphone recording, custom kits and per-pad level, pan and tuning. B124 also stabilizes the Android toolbar. Previous Intel Mac and Windows builds remain available under v0.1.19.'
