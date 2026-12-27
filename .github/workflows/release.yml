@@ -1,0 +1,22 @@
+name: Publish desktop builds 0.1.20
+on:
+  push:
+    branches: [codex/publish-020-desktop]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          while read -r hash file; do cat "parts/$file".* > "$file"; done < NEW
+          sha256sum -c NEW
+          gh release upload v0.1.20 *.zip *.tar.gz
+          gh release upload v0.1.20 SHA256SUMS --clobber
+          gh release edit v0.1.20 --notes 'Mac Apple Silicon B122, Android ARM64 B124, Intel Mac (target macOS 10.13+) B125, Windows x64 B126 and Linux x86_64 B127 (Debian 12). Mac builds are ad hoc signed without Apple notarization. Windows and Linux test builds include VST2/VST3, without SFZ, Drum Pads or Librarian. Extract the entire archive including Factory. Android test APK includes the stable toolbar layout. See SHA256SUMS for all five downloads.'
