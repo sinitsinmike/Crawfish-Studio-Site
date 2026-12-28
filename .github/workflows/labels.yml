@@ -1,0 +1,16 @@
+name: Update release titles
+on:
+  push:
+    branches: [codex/release-labels-020]
+permissions:
+  contents: write
+jobs:
+  titles:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release edit v0.1.19 --title 'Crawfish Studio V0.1.19 Alpha'
+          gh release edit v0.1.20 --title 'Crawfish Studio V0.1.20 Beta1'
