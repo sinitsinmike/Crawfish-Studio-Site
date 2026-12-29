@@ -43,16 +43,16 @@
         "issues": ""
       },
       "mac-intel": {
-        "file": "Crawfish-Studio-Mac-Intel-High-Sierra-B125-V0.1.20-AU-SFZ.zip",
-        "build": 125,
+        "file": "Crawfish-Studio-Mac-Intel-High-Sierra-B197-V0.1.20-AU-SFZ.zip",
+        "build": 197,
         "version": "0.1.20",
-        "bytes": 142978308,
-        "sha256": "7a6f6aa305a4c0aec739f1b3962c180d458e115ffae244147f374d0965139b99",
-        "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20/Crawfish-Studio-Mac-Intel-High-Sierra-B125-V0.1.20-AU-SFZ.zip",
-        "date": "2026-12-27",
+        "bytes": 147009063,
+        "sha256": "366317f6c6526b4848ef37da16658814da85d90cc5015183c19450914b3271b1",
+        "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20-beta2/Crawfish-Studio-Mac-Intel-High-Sierra-B197-V0.1.20-AU-SFZ.zip",
+        "date": "2026-12-29",
         "ru": "",
         "en": "",
-        "label": "Beta 1",
+        "label": "Beta 2",
         "issues": ""
       },
       "windows": {
@@ -72,6 +72,21 @@
     "alpha": {}
   },
   "history": [
+    {
+      "file": "Crawfish-Studio-Mac-Intel-High-Sierra-B125-V0.1.20-AU-SFZ.zip",
+      "build": 125,
+      "version": "0.1.20",
+      "bytes": 142978308,
+      "sha256": "7a6f6aa305a4c0aec739f1b3962c180d458e115ffae244147f374d0965139b99",
+      "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20/Crawfish-Studio-Mac-Intel-High-Sierra-B125-V0.1.20-AU-SFZ.zip",
+      "date": "2026-12-27",
+      "ru": "",
+      "en": "",
+      "label": "Beta 1",
+      "issues": "",
+      "platform": "mac-intel",
+      "channel": "beta"
+    },
     {
       "file": "Crawfish-Studio-Win-x64-B126-V0.1.20-VST2-VST3.zip",
       "build": 126,
