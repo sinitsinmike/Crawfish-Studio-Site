@@ -35,3 +35,46 @@ for(const b of all('[data-image]'))b.onclick=()=>{
 };
 modal.onclick=()=>modal.close();
 language(location.hash==='#en'||new URLSearchParams(location.search).get('lang')==='en'?'en':'ru');
+
+const platformNames={'mac-arm':'macOS · Apple Silicon','mac-intel':'macOS · Intel','android':'Android · ARM64','windows':'Windows · x64','linux':'Linux · x86_64'};
+const hints={
+ 'mac-arm':['Для компьютеров Mac серии M.','For Apple Silicon Macs.'],
+ 'mac-intel':['Для Intel Mac с macOS 10.13 или новее.','For Intel Macs with macOS 10.13 or later.'],
+ android:['Android 8 или новее.','Android 8 or later.'],
+ windows:['Распакуйте всю папку перед запуском.','Extract the entire folder before launching.'],
+ linux:['Для Wayland нужен XWayland.','Wayland requires XWayland.']
+};
+let catalog,channel;
+function renderBuilds(){
+ if(!catalog)return;
+ const lang=document.documentElement.lang,en=lang==='en',group=catalog.channels[channel];
+ const list=get('#builds');list.replaceChildren();
+ for(const button of all('[data-channel]'))button.setAttribute('aria-pressed',String(button.dataset.channel===channel));
+ function add(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;}
+ function valid(item){return item&&/^https:\/\/github\.com\/sinitsinmike\/Crawfish-Studio-Site\/releases\/download\/[\w.-]+\/[\w.-]+$/.test(item.url)&&/^[a-f0-9]{64}$/.test(item.sha256);}
+ for(const [key,title] of Object.entries(platformNames)){
+  const item=group[key];if(!valid(item))continue;
+  const card=add(list,'article','');
+  add(card,'small',item.version+' '+(item.label||channel)+' · B'+item.build+' · '+item.date);
+  add(card,'h3',title);
+  add(card,'p',hints[key][+en]+' '+(item[lang]||''));
+  if(item.issues)add(card,'p',(en?'Known issues — ':'Известные проблемы — ')+item.issues);
+  const link=add(card,'a','↓ '+(en?'Download':'Скачать')+' · '+(item.file.endsWith('.tar.gz')?'TAR.GZ':item.file.split('.').pop().toUpperCase())+' · '+Math.ceil(item.bytes/1048576)+' MiB');
+  link.href=item.url;link.className='cta';
+  const details=add(card,'details','');add(details,'summary','SHA-256');add(details,'code',item.sha256);
+ }
+ if(!list.children.length)add(list,'p',en?'No releases in this channel yet.':'В этом канале пока нет выпусков.');
+ const archive=get('#archive div');archive.replaceChildren();
+ for(const item of catalog.history.filter(valid)){
+  const entry=add(archive,'p','');add(entry,'a',platformNames[item.platform]+' · '+item.version+' '+(item.label||item.channel)+' · B'+item.build).href=item.url;
+ }
+ get('#archive').hidden=!archive.children.length;
+}
+for(const btn of all('[data-channel]'))btn.onclick=()=>{channel=btn.dataset.channel;renderBuilds();};
+for(const btn of all('[data-lang]'))btn.addEventListener('click',renderBuilds);
+fetch('builds.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+ if(data.schema!==1||!Array.isArray(data.history))return;
+ channel=['stable','beta','alpha'].find(c=>Object.keys(data.channels[c]).length);
+ if(!channel)return;
+ catalog=data;renderBuilds();get('#channels').hidden=false;
+}).catch(()=>{get('#catalogFallback').hidden=false;});
