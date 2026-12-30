@@ -17,16 +17,16 @@
         "issues": ""
       },
       "linux": {
-        "file": "Crawfish-Studio-Linux-x86_64-B194-V0.1.20-VST2-VST3.tar.gz",
-        "build": 194,
-        "version": "0.1.20",
-        "bytes": 144764133,
-        "sha256": "4a3e29618e7486023dd044a38a98369281c6378b70e583f94d327dbc97109873",
-        "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20-beta2/Crawfish-Studio-Linux-x86_64-B194-V0.1.20-VST2-VST3.tar.gz",
-        "date": "2026-12-29",
+        "file": "Crawfish-Studio-Linux-x86_64-B217-V0.1.30-VST2-VST3.tar.gz",
+        "build": 217,
+        "version": "0.1.30",
+        "bytes": 144819358,
+        "sha256": "e7c231c02564fcb4e8be236c76b573d65d8be3237d4104c1f43f0e3fed6f544d",
+        "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.30-beta3/Crawfish-Studio-Linux-x86_64-B217-V0.1.30-VST2-VST3.tar.gz",
+        "date": "2026-12-30",
         "ru": "",
         "en": "",
-        "label": "Beta 2",
+        "label": "Beta 3",
         "issues": ""
       },
       "mac-arm": {
@@ -56,22 +56,52 @@
         "issues": ""
       },
       "windows": {
-        "file": "Crawfish-Studio-Win-x64-B195-V0.1.20-VST2-VST3.zip",
-        "build": 195,
-        "version": "0.1.20",
-        "bytes": 145518333,
-        "sha256": "76fc6296fe05047e795990443cfc5c44d8c8552885b8f6d555bff836e966273b",
-        "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20-beta2/Crawfish-Studio-Win-x64-B195-V0.1.20-VST2-VST3.zip",
-        "date": "2026-12-29",
+        "file": "Crawfish-Studio-Win-x64-B216-V0.1.30-VST2-VST3.zip",
+        "build": 216,
+        "version": "0.1.30",
+        "bytes": 145580050,
+        "sha256": "3e3a896cb7f9ee9f51ccb6f05970cbdd0233a7cb8070dfac86eddfd44b0e8177",
+        "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.30-beta3/Crawfish-Studio-Win-x64-B216-V0.1.30-VST2-VST3.zip",
+        "date": "2026-12-30",
         "ru": "",
         "en": "",
-        "label": "Beta 2",
+        "label": "Beta 3",
         "issues": ""
       }
     },
     "alpha": {}
   },
   "history": [
+    {
+      "file": "Crawfish-Studio-Win-x64-B195-V0.1.20-VST2-VST3.zip",
+      "build": 195,
+      "version": "0.1.20",
+      "bytes": 145518333,
+      "sha256": "76fc6296fe05047e795990443cfc5c44d8c8552885b8f6d555bff836e966273b",
+      "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20-beta2/Crawfish-Studio-Win-x64-B195-V0.1.20-VST2-VST3.zip",
+      "date": "2026-12-29",
+      "ru": "",
+      "en": "",
+      "label": "Beta 2",
+      "issues": "",
+      "platform": "windows",
+      "channel": "beta"
+    },
+    {
+      "file": "Crawfish-Studio-Linux-x86_64-B194-V0.1.20-VST2-VST3.tar.gz",
+      "build": 194,
+      "version": "0.1.20",
+      "bytes": 144764133,
+      "sha256": "4a3e29618e7486023dd044a38a98369281c6378b70e583f94d327dbc97109873",
+      "url": "https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.20-beta2/Crawfish-Studio-Linux-x86_64-B194-V0.1.20-VST2-VST3.tar.gz",
+      "date": "2026-12-29",
+      "ru": "",
+      "en": "",
+      "label": "Beta 2",
+      "issues": "",
+      "platform": "linux",
+      "channel": "beta"
+    },
     {
       "file": "Crawfish-Studio-Mac-Intel-High-Sierra-B197-V0.1.20-AU-SFZ.zip",
       "build": 197,
