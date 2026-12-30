@@ -65,7 +65,14 @@ function renderBuilds(){
  }
  if(!list.children.length)add(list,'p',en?'No releases in this channel yet.':'В этом канале пока нет выпусков.');
  const archive=get('#archive div');archive.replaceChildren();
+ let previous='';
  for(const item of catalog.history.filter(valid)){
+  const label=item.label||item.channel;
+  if(label!==previous){
+   add(archive,'h3',item.version+' · '+label);
+   previous=label;
+   if(item.version==='0.1.20')add(archive,'a',en?'User guide (PDF)':'Руководство (PDF)').href='guides/beta12/Crawfish-Studio-User-Guide-'+(en?'EN':'RU')+'.pdf';
+  }
   const entry=add(archive,'p','');add(entry,'a',platformNames[item.platform]+' · '+item.version+' '+(item.label||item.channel)+' · B'+item.build).href=item.url;
  }
  get('#archive').hidden=!archive.children.length;

@@ -22,10 +22,13 @@
 <div class="platforms"><strong>macOS</strong><strong>Android</strong><strong>Windows</strong><strong>iOS / iPadOS</strong><strong>Linux</strong></div>
 <section id="download"><small>01　 /　 СБОРКИ|01　 /　 BUILDS</small>
 <h2>Скачать Crawfish Studio|Download Crawfish Studio</h2>
+<h3>0.1.30 · Beta 3</h3>
+<p>Что нового в Beta 3|What’s new in Beta 3</p>
+<p>Импортируйте MusicXML, меняйте темп, размер и тональность на глобальных дорожках. Записывайте MIDI с шагом 1/32 и выравнивайте ноты вручную. Добавлены MIDI Clock и MMC. Сохраните копию старого проекта перед редактированием.|Import MusicXML and edit tempo, meter and key using Global Tracks. Record MIDI at 1/32 resolution and quantize manually. MIDI Clock and MMC are now available. Save a copy before editing an older project.</p>
 <div id="channels" hidden><button data-channel="stable">Latest Stable</button><button data-channel="beta">Beta</button><button data-channel="alpha">Alpha</button></div>
 <div class="pair" id="builds" aria-live="polite"></div>
 <p id="catalogFallback"><a href="https://github.com/sinitsinmike/Crawfish-Studio-Site/releases">Скачать с GitHub ↗|Download from GitHub ↗</a></p>
-<details id="archive" hidden><summary>Предыдущие сборки|Previous builds</summary><div></div></details>
+<details id="archive" hidden><summary>Предыдущие версии|Previous versions</summary><div></div></details>
 <h3>Предыдущая версия · V0.1.19 Alpha|Previous version · V0.1.19 Alpha</h3>
 <div class="pair old"><div><a href="https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.19/Crawfish-Studio-Intel-High-Sierra.zip">↓　Mac Intel · High Sierra · ZIP</a><p>macOS 10.13, без AU и нотарификации Apple.|macOS 10.13, without AU hosting or Apple notarization.</p></div>
 <div><a href="https://github.com/sinitsinmike/Crawfish-Studio-Site/releases/download/v0.1.19/Crawfish-Studio-Windows-x64.zip?rev=0191">↓　Windows x64 · ZIP</a><p>Тестовая сборка без подписи, с VST2 и VST3. Распакуйте архив целиком, оставив Factory рядом с приложением.|Unsigned test build with VST2 and VST3. Extract the entire archive and keep Factory next to the executable.</p></div></div>
@@ -45,24 +48,30 @@
 <div class="pair align"><div><p>Начали на Android, а сводить будете в другой DAW на Mac или Windows? Передайте отдельные партии с их звучанием, даже если на втором компьютере нет ваших плагинов.|Started on Android and mixing in another DAW on Mac or Windows? Transfer each part with its sound, even when the other computer lacks your plug-ins.</p>
 <ol><li>В меню «Файл» выберите «Экспорт всех дорожек проекта (ZIP)».|Choose File → Export all project tracks (ZIP).</li><li>Распакуйте ZIP и выставьте темп и размер из Project.txt.|Extract the ZIP and set the tempo and meter from Project.txt.</li><li>Поместите все WAV на отдельные дорожки с начала первого такта. Для правки нот используйте соответствующий MIDI вместо WAV.|Place each WAV on its own track starting at bar one. To edit notes, use the matching MIDI file instead of its WAV.</li></ol></div>
 <div><button class="screen" data-image="audio"><img loading="lazy" src="screens/ru/audio.png" alt="WAV"><b>⤢</b></button><p class="note">Стерео WAV, 24 бита. Включены эффекты дорожки, уровень и панорама. Мастер-обработка, Mute и Solo не применяются. Сохраните также .daw для продолжения работы в Crawfish.|24-bit stereo WAVs include track effects, level and pan. Master processing, mute and solo are bypassed. Also keep your .daw project for further work in Crawfish.</p></div></div></section>
-<section id="devices"><small>04　 /　 MIDI</small><h2>Подключите свою клавиатуру|Connect your keyboard</h2>
+<section id="devices"><small>04　 /　 MIDI</small><h2>USB MIDI и Bluetooth MIDI|USB MIDI and Bluetooth MIDI</h2>
+<p>Чтобы играть с Android в Logic Pro, подключите телефон к Mac кабелем передачи данных и выберите режим USB MIDI. Некоторые телефоны предлагают MIDI только в настройках разработчика. Для беспроводного подключения включите Bluetooth MIDI в Crawfish и подключите телефон в «Студии MIDI» на Mac.|To play Logic Pro instruments from Android, connect the phone to a Mac with a data cable and select USB MIDI. Some phones only offer MIDI in Developer options. For a wireless connection, enable Bluetooth MIDI in Crawfish and connect the phone in MIDI Studio on your Mac.</p>
 <p class="intro">Подключите USB MIDI или сопрягите Bluetooth MIDI через систему. Если устройство доступно как MIDI-порт, включите его в настройках MIDI. Через MIDI Learn назначьте физические ручки параметрам студии.|Connect USB MIDI or pair Bluetooth MIDI through your system. Once the device appears as a MIDI port, enable it in MIDI settings. Use MIDI Learn to map hardware controls.</p>
 <p>Для живой игры на Mac начните с небольшого аудиобуфера. Если слышны щелчки, увеличьте его на шаг. Встроенный тест поможет сравнить задержку разных клавиатур и аудиовыходов.|For responsive playing on Mac, start with a small audio buffer. Increase it one step if you hear clicks. Use the built-in test to compare latency across controllers and audio outputs.</p>
 </section>
 <section id="docs"><small>05　 /　 PDF</small><h2>Для дома и музыкальной школы|For home and the classroom</h2>
 <p class="intro">Русское меню и наглядные редакторы помогают объяснить связь между нотой, ритмом и звуком. Преподаватель может передать ученику MIDI для правки и WAV для сравнения. В руководстве 37 страниц и 40 снимков интерфейса.|Use the English or Russian interface to explore pitch, rhythm and sound. Teachers can share editable MIDI alongside a WAV reference. Each 37-page guide includes 40 screenshots.</p>
-<div class="pair docs"><article><h3>Русский</h3><a href="Crawfish-Studio-User-Guide-RU.pdf">Руководство пользователя ↗</a><a href="Crawfish-Studio-Cheat-Sheet-RU.pdf">Шпаргалка на одной странице ↗</a></article>
-<article><h3>English</h3><a href="Crawfish-Studio-User-Guide-EN.pdf">User guide ↗</a><a href="Crawfish-Studio-Cheat-Sheet-EN.pdf">One-page cheat sheet ↗</a></article></div></section>
+<h3>Beta 3 · 0.1.30 · B213</h3>
+<div class="pair docs"><article><h3>Русский</h3><a href="guides/beta3/Crawfish-Studio-User-Guide-RU.pdf">Руководство пользователя ↗</a><a href="guides/beta3/Crawfish-Studio-Cheat-Sheet-RU.pdf">Шпаргалка на одной странице ↗</a></article>
+<article><h3>English</h3><a href="guides/beta3/Crawfish-Studio-User-Guide-EN.pdf">User guide ↗</a><a href="guides/beta3/Crawfish-Studio-Cheat-Sheet-EN.pdf">One-page cheat sheet ↗</a></article></div>
+<details><summary>Руководства прошлых версий|Previous user guides</summary>
+<p>0.1.20 · Beta 1 / Beta 2　<a href="guides/beta12/Crawfish-Studio-User-Guide-RU.pdf">Русский</a> · <a href="guides/beta12/Crawfish-Studio-User-Guide-EN.pdf">English</a></p>
+<p>0.1.19 · Alpha　<a href="guides/alpha/Crawfish-Studio-User-Guide-RU.pdf">Русский</a> · <a href="guides/alpha/Crawfish-Studio-User-Guide-EN.pdf">English</a></p></details></section>
 <section id="roadmap"><small>06　 /　 ROADMAP</small><h2>Планы развития|Development roadmap</h2>
 <p>Порядок работ может измениться. Даты релизов пока не назначены.|Priorities may change. Release dates are not set.</p>
 <div class="road">
+<article><h3>Точная запись MIDI|Higher MIDI resolution</h3><p>480 PPQ, триольное квантование, шаг до 1/64, адаптивная сетка и умная привязка в Piano Roll.|480 PPQ, triplet quantization, steps down to 1/64, an adaptive grid and Smart Snap in Piano Roll.</p></article>
 <article><h3>Пэды и наборы|Drum pads and kits</h3><p>Группы глушения хай-хэтов. Перенос наборов в ZIP вместе с записями и слоями сэмплов.|Hi-hat choke groups and portable ZIP kits with recordings and sample layers.</p></article>
-<article><h3>Окна и масштаб|Windows and scaling</h3><p>Изменение размеров панелей мышью, плавающая клавиатура, три размера окон встроенных плагинов и настраиваемые горячие клавиши.|Resizable desktop panels, a floating keyboard, three sizes for built-in plug-ins and customizable shortcuts.</p></article>
+<article><h3>Окна и управление|Windows and controls</h3><p>Настраиваемые сочетания клавиш и единые жесты масштабирования в окне клипов и Piano Roll.|Custom keyboard shortcuts and consistent zoom gestures in the clips area and Piano Roll.</p></article>
 <article><h3>Ритм и MIDI FX|Rhythm and MIDI FX</h3><p>Пошаговый секвенсор, арпеджиатор и генератор евклидовых ритмов. Проверка совместимости со Smart Arranger.|Step sequencer, arpeggiator and Euclidean rhythm generator. Compatibility testing with Smart Arranger.</p></article>
 <article><h3>Обработка звука|Audio processing</h3><p>Цепочки эффектов, улучшенная реверберация, Delay, Compressor и параметрический эквалайзер.|Effect chains, improved reverb, delay, compressor and parametric EQ.</p></article>
-<article><h3>V0.1.30 · Score View</h3><p>Нотная запись выбранной партии и просмотр полной партитуры. Один или два нотных стана, акколады и автоматическая группировка.|Notation for a single part or the full score. Single and paired staves, braces and automatic beaming.</p></article>
+<article><h3>Score View</h3><p>Нотная запись выбранной партии и просмотр полной партитуры. Один или два нотных стана, акколады и автоматическая группировка.|Notation for a single part or the full score. Single and paired staves, braces and automatic beaming.</p></article>
 <article><h3>Дальнейшие идеи|Further ideas</h3><p>Аудио- и MIDI-луперы, Live Loops, автоаккомпанемент, стили Yamaha и поддержка LV2 для Linux.|Audio and MIDI loopers, Live Loops, auto-accompaniment, Yamaha styles and LV2 support on Linux.</p></article>
 </div></section>
 </main><footer><strong>Crawfish Studio</strong><a href="#home">Наверх ↑|Back to top ↑</a></footer>
 <dialog><button id="close" aria-label="Закрыть / Close">×</button><img alt=""></dialog>
-<script src="studio.js?v=2"></script></body></html>
+<script src="studio.js?v=3"></script></body></html>
